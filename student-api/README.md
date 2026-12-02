@@ -202,7 +202,6 @@ on the requested resource.
 1. Tambahkan data dengan `POST /students`.
 2. Hentikan server (`Ctrl+C`) lalu jalankan lagi `npm run start:dev`.
 3. Panggil `GET /students` — data yang dibuat sebelumnya masih ada.
-4. Cek `npx prisma studio` atau `SELECT * FROM students;` untuk memastikan data tersimpan di PostgreSQL.
 
 ## Pengujian
 
@@ -211,33 +210,3 @@ npm test        # unit test (PrismaService di-mock, tidak butuh database)
 npm run lint    # oxlint
 npm run build   # kompilasi TypeScript
 ```
-
-## Troubleshooting
-
-**`Drift detected` saat `prisma migrate dev`**
-
-Biasanya database `kampus` sudah pernah dimigrasikan oleh project/folder lain, sehingga
-riwayat migrasinya tidak cocok dengan folder `prisma/migrations` di project ini. Untuk database
-development yang datanya boleh hilang:
-
-```bash
-npx prisma migrate reset --force
-npm run prisma:migrate -- --name init
-npm run prisma:generate
-```
-
-`migrate reset` menghapus seluruh isi schema `public`. Jangan jalankan pada database production.
-Alternatif yang lebih aman: buat database baru (misalnya `kampus_week10`), ubah `DATABASE_URL`
-di `.env`, lalu jalankan migrasi.
-
-## Screenshot
-
-Letakkan screenshot pengujian REST client / Prisma Studio di `docs/screenshots/`, misalnya:
-
-- `docs/screenshots/01-migrate.png`
-- `docs/screenshots/02-prisma-studio.png`
-- `docs/screenshots/03-create.png`
-- `docs/screenshots/04-get-all.png`
-- `docs/screenshots/05-update.png`
-- `docs/screenshots/06-delete-204.png`
-- `docs/screenshots/07-data-after-restart.png`
